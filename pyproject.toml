@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 [project]
 name = "voice-audio-mcp"
-version = "1.0.10"
+version = "1.0.11"
 readme = "README.md"
 description = "Voice Audio MCP server. Tools: text to speech, list voices, transcribe. Built by MEOK AI Labs."
 license = {file = "LICENSE"}
@@ -25,5 +25,8 @@ packages = ["."]
 only-include = ["server.py", "auth_middleware.py"]
 
 [project.scripts]
-voice-audio-mcp = "server:main"
-voice_audio_mcp = "server:main"
+voice-audio-mcp = "voice_audio_mcp.server:main"
+voice_audio_mcp = "voice_audio_mcp.server:main"
+
+[tool.setuptools]
+packages = ["voice_audio_mcp"]

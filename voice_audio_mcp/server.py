@@ -3,7 +3,7 @@
 Voice Audio MCP — MEOK AI Labs. Transcription, audio analysis, language detection, and duration estimation."""
 
 import sys, os
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import json, hashlib, base64, re
 from datetime import datetime, timezone
