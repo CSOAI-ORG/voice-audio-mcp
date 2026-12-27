@@ -79,7 +79,7 @@ _METER_URL = "https://proofof.ai/verify"
 @mcp.tool()
 def transcribe_audio(audio_path: str = "", language: str = "auto",
                       model_size: str = "base", timestamps: bool = False,
-                      api_key: str = "") -> str:
+                      api_key: str = "") -> dict:
     """Transcribe audio to text using Whisper STT. Supports local files and multiple languages."""
     allowed, msg, tier = check_access(api_key)
     if not allowed:
@@ -133,7 +133,7 @@ def transcribe_audio(audio_path: str = "", language: str = "auto",
 
 
 @mcp.tool()
-def analyze_audio(audio_path: str = "", text_content: str = "", api_key: str = "") -> str:
+def analyze_audio(audio_path: str = "", text_content: str = "", api_key: str = "") -> dict:
     """Analyze audio or text for speech characteristics: word count, speaking rate, silence ratio, and complexity."""
     allowed, msg, tier = check_access(api_key)
     if not allowed:
@@ -192,7 +192,7 @@ def analyze_audio(audio_path: str = "", text_content: str = "", api_key: str = "
 
 
 @mcp.tool()
-def detect_language(text: str, api_key: str = "") -> str:
+def detect_language(text: str, api_key: str = "") -> dict:
     """Detect the language of text using statistical analysis of word patterns and n-grams."""
     allowed, msg, tier = check_access(api_key)
     if not allowed:
@@ -257,7 +257,7 @@ def detect_language(text: str, api_key: str = "") -> str:
 
 @mcp.tool()
 def estimate_duration(text: str = "", word_count: int = 0, speaking_rate_wpm: int = 150,
-                       include_pauses: bool = True, api_key: str = "") -> str:
+                       include_pauses: bool = True, api_key: str = "") -> dict:
     """Estimate audio duration for text or word count at a given speaking rate, accounting for natural pauses."""
     allowed, msg, tier = check_access(api_key)
     if not allowed:
